@@ -1,0 +1,151 @@
+﻿Dart Console Prototype Worksheet: Aidan Nguyen - RPSLS Game
+Goal: Build a working text-based Rock-Paper-Scissors-Lizard-Spock game (player vs bot).
+Parts & Requirements
+Setup (5 pts)
+Print menu of 5 options. Ask for player input.
+Bot Choice (10 pts)
+Randomly assign bot choice. Print both choices.
+Win/Lose Logic (10 pts)
+Check who wins and award points. First to 5 wins.
+Game Completion (5 pts)
+Ensure rounds loop until someone reaches 5 points. Print final winner.
+Reflection (20 pts)
+Each team member writes at least 40 words: What excites you? What was hardest?
+Grading Rubric
+Embedded Grading Rubric (50 pts)
+- Setup/Input: 0–5 pts
+- Core Game Logic (coin toss, choices, or mechanics): 0–10 pts
+- Expanded Logic/Scoring: 0–10 pts
+- Game Completion (rounds/win condition): 0–5 pts
+- Reflection (word count, name, excitement + challenge): 0–20 pts
+
+Score Guide:
+- 45–50: Excellent — working game, full reflections
+- 38–44: Good — mostly working, minor bugs or missing details
+- 30–37: Fair — partial implementation, incomplete reflections
+- <30: Needs Improvement — not functional or minimal effort
+
+
+
+
+
+
+
+
+
+
+
+Functions Only
+import 'dart:io';
+import 'dart:math';
+//Written by Aidan and got help by Arush
+List<String> choices = ["rock", "paper", "scissors", "lizard", "spock"];
+
+
+final rules = {
+  "rock": {"scissors", "lizard"},
+  "paper": {"rock", "spock"},
+  "scissors": {"paper", "lizard"},
+  "lizard": {"spock", "paper"},
+  "spock": {"scissors", "rock"}
+};
+//Written by Arush
+String getPlayerChoice() {
+  print("Choose: ${choices.join(', ')}");
+  String? player = stdin.readLineSync()?.toLowerCase();
+  while (player == null || !choices.contains(player)) {
+    print("Invalid choice. Choose: ${choices.join(', ')}");
+    player = stdin.readLineSync()?.toLowerCase();
+  }
+  return player;
+}
+//Written by Arush
+String getBotChoice() {
+  return choices[Random().nextInt(choices.length)];
+}
+
+
+int getRoundResult(String player, String bot) {
+  if (player == bot) return 0;
+  if (rules[player]!.contains(bot)) return 1;
+  return -1;
+}
+//Written by Aidan
+
+
+Map<String, int> referee(int result, int playerScore, int botScore) {
+  if (result == 0) {
+    print("It's a tie!");
+  } else if (result == 1) {
+    print("You win this round!");
+    playerScore++;
+  } else {
+    print("Bot wins this round!");
+    botScore++;
+  }
+  return {"player": playerScore, "bot": botScore};
+}
+
+
+void main() {
+  int playerScore = 0;
+  int botScore = 0;
+
+
+//Written by Aidan
+  while (playerScore < 5 && botScore < 5) {
+    String player = getPlayerChoice();
+    String bot = getBotChoice();
+    print("You chose $player, bot chose $bot.");
+
+
+    int result = getRoundResult(player, bot);
+    var scores = referee(result, playerScore, botScore);
+    playerScore = scores["player"]!;
+    botScore = scores["bot"]!;
+
+
+    print("Score: You $playerScore - Bot $botScore\n");
+  }
+
+
+  print(playerScore == 5 ? "You won the game!" : "Bot won the game!");
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+With Classes
+enum Choice { rock, paper, scissors, lizard, spock }
+
+
+bool beats(Choice a, Choice b) {
+    switch (a) {
+        case choice.rock:
+            return b == choice.scissors || return b ==
+    }
+}
